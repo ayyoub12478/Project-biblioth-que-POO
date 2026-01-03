@@ -36,6 +36,7 @@ public class EmpruntService {
         if (livre == null || !livre.isDisponible())
             throw new LivreIndisponibleException();
 
+        livre.emprunter();
         Emprunt e = new Emprunt();
         e.setLivre(livre);
         e.setMembre(membre);
@@ -47,9 +48,24 @@ public class EmpruntService {
 
     public double retournerLivre(Emprunt emprunt) {
         emprunt.setDateRetourEffective(new Date());
+        if (emprunt.getLivre() != null) {
+            emprunt.getLivre().retourner();
+        }
         double penalite = calculerPenalite(emprunt);
         empruntDAO.update(emprunt);
         return penalite;
+    }
+
+    public java.util.List<Emprunt> getEmpruntsEnRetard() {
+        java.util.List<Emprunt> result = new java.util.ArrayList<>();
+        Date now = new Date();
+        for (Emprunt e : empruntDAO.findEnCours()) {
+            if (e.getDateRetourPrevue() != null
+                    && DateUtils.daysBetween(e.getDateRetourPrevue(), now) > 0) {
+                result.add(e);
+            }
+        }
+        return result;
     }
 
     private double calculerPenalite(Emprunt emprunt) {
