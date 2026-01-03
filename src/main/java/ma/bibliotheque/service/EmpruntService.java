@@ -1,35 +1,39 @@
 package ma.bibliotheque.service;
 
 import java.util.Date;
+
 import ma.bibliotheque.dao.EmpruntDAO;
+import ma.bibliotheque.dao.impl.EmpruntDAOImpl;
+import ma.bibliotheque.exception.LimiteEmpruntDepasseeException;
+import ma.bibliotheque.exception.LivreIndisponibleException;
+import ma.bibliotheque.exception.MembreInactifException;
 import ma.bibliotheque.model.Emprunt;
 import ma.bibliotheque.model.Livre;
 import ma.bibliotheque.model.Membre;
-import ma.bibliotheque.exception.LivreIndisponibleException;
-import ma.bibliotheque.exception.MembreInactifException;
-import ma.bibliotheque.exception.LimiteEmpruntDepasseeException;
 import ma.bibliotheque.util.DateUtils;
 
 public class EmpruntService {
 
     private EmpruntDAO empruntDAO;
 
+    public EmpruntService() {
+        this.empruntDAO = new EmpruntDAOImpl();
+    }
+
     public EmpruntService(EmpruntDAO empruntDAO) {
         this.empruntDAO = empruntDAO;
     }
 
     public void emprunterLivre(Livre livre, Membre membre)
-            throws LivreIndisponibleException,
-                   MembreInactifException,
-                   LimiteEmpruntDepasseeException {
+            throws LivreIndisponibleException, MembreInactifException, LimiteEmpruntDepasseeException {
 
-        if (!membre.isActif())
+        if (membre == null || !membre.isActif())
             throw new MembreInactifException();
 
         if (empruntDAO.countEmpruntsEnCours(membre.getId()) >= 3)
             throw new LimiteEmpruntDepasseeException();
 
-        if (!livre.isDisponible())
+        if (livre == null || !livre.isDisponible())
             throw new LivreIndisponibleException();
 
         Emprunt e = new Emprunt();
@@ -49,18 +53,14 @@ public class EmpruntService {
     }
 
     private double calculerPenalite(Emprunt emprunt) {
+        if (emprunt.getDateRetourEffective() == null) return 0;
 
-    if (emprunt.getDateRetourEffective() == null) {
-        return 0;
+        long retard = DateUtils.daysBetween(
+                emprunt.getDateRetourPrevue(),
+                emprunt.getDateRetourEffective()
+        );
+
+        if (retard <= 0) return 0;
+        return retard * 2; // 2 DH par jour
     }
-
-    long retard = DateUtils.daysBetween(
-            emprunt.getDateRetourPrevue(),
-            emprunt.getDateRetourEffective()
-    );
-
-    if (retard <= 0) return 0;
-    return retard * 2; // 2 DH par jour
-}
-
 }
