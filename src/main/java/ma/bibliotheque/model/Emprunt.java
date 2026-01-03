@@ -3,7 +3,8 @@ package ma.bibliotheque.model;
 import java.time.LocalDate;
 
 /**
- * Classe représentant un emprunt de livre
+ * Classe représentant un emprunt
+ * (logique métier à compléter par le module Emprunts)
  */
 public class Emprunt {
 
@@ -11,7 +12,6 @@ public class Emprunt {
     private Membre membre;
     private LocalDate dateEmprunt;
     private LocalDate dateRetourPrevue;
-    private boolean termine = false;
 
     public Emprunt(Livre livre, Membre membre, LocalDate dateRetourPrevue) {
         this.livre = livre;
@@ -34,18 +34,5 @@ public class Emprunt {
 
     public LocalDate getDateRetourPrevue() {
         return dateRetourPrevue;
-    }
-
-    public boolean isTermine() {
-        return termine;
-    }
-
-    public void terminer() {
-        this.termine = true;
-        livre.retourner();
-    }
-
-    public boolean estEnRetard() {
-        return !termine && LocalDate.now().isAfter(dateRetourPrevue);
     }
 }

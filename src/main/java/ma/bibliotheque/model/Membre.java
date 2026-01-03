@@ -1,7 +1,8 @@
 package ma.bibliotheque.model;
 
 /**
- * Classe représentant un membre de la bibliothèque
+ * Classe représentant un membre
+ * (logique métier à compléter par le module Membres)
  */
 public class Membre extends Personne {
 
