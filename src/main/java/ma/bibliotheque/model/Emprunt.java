@@ -1,51 +1,62 @@
 package ma.bibliotheque.model;
 
-import java.time.LocalDate;
+import java.util.Date;
 
-/**
- * Classe représentant un emprunt de livre
- */
 public class Emprunt {
-
+    private int id;
+    private Date dateEmprunt;
+    private Date dateRetourPrevue;
+    private Date dateRetourEffective;
     private Livre livre;
     private Membre membre;
-    private LocalDate dateEmprunt;
-    private LocalDate dateRetourPrevue;
-    private boolean termine = false;
 
-    public Emprunt(Livre livre, Membre membre, LocalDate dateRetourPrevue) {
-        this.livre = livre;
-        this.membre = membre;
-        this.dateEmprunt = LocalDate.now();
+    public Emprunt() {}
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public Date getDateEmprunt() {
+        return dateEmprunt;
+    }
+
+    public void setDateEmprunt(Date dateEmprunt) {
+        this.dateEmprunt = dateEmprunt;
+    }
+
+    public Date getDateRetourPrevue() {
+        return dateRetourPrevue;
+    }
+
+    public void setDateRetourPrevue(Date dateRetourPrevue) {
         this.dateRetourPrevue = dateRetourPrevue;
+    }
+
+    public Date getDateRetourEffective() {
+        return dateRetourEffective;
+    }
+
+    public void setDateRetourEffective(Date dateRetourEffective) {
+        this.dateRetourEffective = dateRetourEffective;
     }
 
     public Livre getLivre() {
         return livre;
     }
 
+    public void setLivre(Livre livre) {
+        this.livre = livre;
+    }
+
     public Membre getMembre() {
         return membre;
     }
 
-    public LocalDate getDateEmprunt() {
-        return dateEmprunt;
-    }
-
-    public LocalDate getDateRetourPrevue() {
-        return dateRetourPrevue;
-    }
-
-    public boolean isTermine() {
-        return termine;
-    }
-
-    public void terminer() {
-        this.termine = true;
-        livre.retourner();
-    }
-
-    public boolean estEnRetard() {
-        return !termine && LocalDate.now().isAfter(dateRetourPrevue);
+    public void setMembre(Membre membre) {
+        this.membre = membre;
     }
 }
