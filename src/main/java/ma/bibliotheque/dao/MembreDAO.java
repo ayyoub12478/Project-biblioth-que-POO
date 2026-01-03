@@ -5,8 +5,10 @@ import ma.bibliotheque.model.Membre;
 
 public interface MembreDAO {
     void save(Membre membre);
-    void update(Membre membre);
     Membre findById(int id);
+    Membre findByEmail(String email);
     List<Membre> findAll();
+    List<Membre> findActifs();
+    void update(Membre membre);
     void delete(int id);
 }

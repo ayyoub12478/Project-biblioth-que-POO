@@ -34,25 +34,26 @@ public class MembreDAOImpl implements MembreDAO {
     }
 
     @Override
-    public void update(Membre membre) {
-        String sql = "UPDATE membres SET nom = ?, prenom = ?, email = ?, actif = ? WHERE id = ?";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, membre.getNom());
-            stmt.setString(2, membre.getPrenom());
-            stmt.setString(3, membre.getEmail());
-            stmt.setBoolean(4, membre.isActif());
-            stmt.setInt(5, membre.getId());
-            stmt.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
     public Membre findById(int id) {
         String sql = "SELECT * FROM membres WHERE id = ?";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setInt(1, id);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
+    public Membre findByEmail(String email) {
+        String sql = "SELECT * FROM membres WHERE LOWER(email) = LOWER(?)";
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, email);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     return mapRow(rs);
@@ -77,6 +78,36 @@ public class MembreDAOImpl implements MembreDAO {
             e.printStackTrace();
         }
         return result;
+    }
+
+    @Override
+    public List<Membre> findActifs() {
+        String sql = "SELECT * FROM membres WHERE actif = true";
+        List<Membre> result = new ArrayList<>();
+        try (PreparedStatement stmt = connection.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                result.add(mapRow(rs));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    @Override
+    public void update(Membre membre) {
+        String sql = "UPDATE membres SET nom = ?, prenom = ?, email = ?, actif = ? WHERE id = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, membre.getNom());
+            stmt.setString(2, membre.getPrenom());
+            stmt.setString(3, membre.getEmail());
+            stmt.setBoolean(4, membre.isActif());
+            stmt.setInt(5, membre.getId());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
