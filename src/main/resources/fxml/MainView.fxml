@@ -9,30 +9,35 @@
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="ma.bibliotheque.controller.MainController">
 
-    <!-- Barre centrale avec onglets -->
     <center>
-        <TabPane>
-
-            <Tab text="Livres">
-                <fx:include source="LivreView.fxml"/>
-            </Tab>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
 
             <Tab text="Membres">
-                <BorderPane>
-                    <center>
-                        <Label text="Module Membres (Étudiant B)"
-                               style="-fx-font-size: 16px;" />
-                    </center>
-                </BorderPane>
+                <content>
+                    <fx:include source="MembreView.fxml"/>
+                </content>
+            </Tab>
+
+            <Tab text="Livres">
+                <content>
+                    <BorderPane>
+                        <center>
+                            <Label text="Module Livres (Étudiant A)"
+                                   style="-fx-font-size: 16px;" />
+                        </center>
+                    </BorderPane>
+                </content>
             </Tab>
 
             <Tab text="Emprunts">
-                <BorderPane>
-                    <center>
-                        <Label text="Module Emprunts (Étudiant C)"
-                               style="-fx-font-size: 16px;" />
-                    </center>
-                </BorderPane>
+                <content>
+                    <BorderPane>
+                        <center>
+                            <Label text="Module Emprunts (Étudiant C)"
+                                   style="-fx-font-size: 16px;" />
+                        </center>
+                    </BorderPane>
+                </content>
             </Tab>
 
         </TabPane>
