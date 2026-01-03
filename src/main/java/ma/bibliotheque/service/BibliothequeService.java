@@ -3,6 +3,7 @@ package ma.bibliotheque.service;
 import ma.bibliotheque.dao.LivreDAO;
 import ma.bibliotheque.dao.impl.LivreDAOImpl;
 import ma.bibliotheque.model.Livre;
+import java.util.ArrayList;
 import java.util.List;
 
 public class BibliothequeService {
@@ -20,12 +21,11 @@ public class BibliothequeService {
         livreDAO.delete(id);
     }
 
-    public List<Livre> rechercherParTitre(String titre) {
-        return livreDAO.findByTitre(titre);
-    }
-
-    public List<Livre> rechercherParAuteur(String auteur) {
-        return livreDAO.findByAuteur(auteur);
+    public List<Livre> rechercherLivre(String mot) {
+        List<Livre> result = new ArrayList<>();
+        result.addAll(livreDAO.findByTitre(mot));
+        result.addAll(livreDAO.findByAuteur(mot));
+        return result;
     }
 
     public List<Livre> getLivresDisponibles() {

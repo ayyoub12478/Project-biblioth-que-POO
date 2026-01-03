@@ -16,6 +16,8 @@ public class LivreController {
     @FXML private TextField txtTitre;
     @FXML private TextField txtAuteur;
     @FXML private TextField txtAnnee;
+    @FXML private TextField txtRecherche;
+
 
     private final BibliothequeService service = new BibliothequeService();
     private final ObservableList<Livre> data = FXCollections.observableArrayList();
@@ -34,6 +36,12 @@ public class LivreController {
         tableLivres.setItems(data);
         data.addAll(service.getTousLesLivres());
     }
+    @FXML
+    private void rechercherLivre() {
+        String mot = txtRecherche.getText();
+        data.setAll(service.rechercherLivre(mot));
+    }
+
 
     @FXML
     private void ajouterLivre() {
@@ -54,6 +62,16 @@ public class LivreController {
             service.supprimerLivre(selected.getId());
             data.remove(selected);
         }
+    }
+    
+    @FXML
+    private void afficherDisponibles() {
+        data.setAll(service.getLivresDisponibles());
+    }
+
+    @FXML
+    private void refreshDisponibles() {
+        data.setAll(service.getLivresDisponibles());
     }
 
 }

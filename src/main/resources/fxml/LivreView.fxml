@@ -11,6 +11,12 @@
             <TableColumn fx:id="colDisponible" text="Disponible"/>
         </columns>
     </TableView>
+    
+    <HBox spacing="5">
+        <TextField fx:id="txtRecherche" promptText="Recherche (titre ou auteur)"/>
+        <Button text="Rechercher" onAction="#rechercherLivre"/>
+    </HBox>
+
 
     <HBox spacing="5">
         <TextField fx:id="txtId" promptText="ID"/>
@@ -20,5 +26,6 @@
         <Button text="Ajouter" onAction="#ajouterLivre"/>
         <Button text="Supprimer" onAction="#supprimerLivre"/>
     </HBox>
+
 
 </VBox>
