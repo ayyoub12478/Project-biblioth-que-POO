@@ -28,13 +28,13 @@ public class EmpruntService {
             throws LivreIndisponibleException, MembreInactifException, LimiteEmpruntDepasseeException {
 
         if (membre == null || !membre.isActif())
-            throw new MembreInactifException();
+            throw new MembreInactifException("Le membre est inactif");
 
         if (empruntDAO.countEmpruntsEnCours(membre.getId()) >= 3)
-            throw new LimiteEmpruntDepasseeException();
+            throw new LimiteEmpruntDepasseeException("Limite d'emprunts dépassée (maximum 3)");
 
         if (livre == null || !livre.isDisponible())
-            throw new LivreIndisponibleException();
+            throw new LivreIndisponibleException("Le livre n'est pas disponible");
 
         Emprunt e = new Emprunt();
         e.setLivre(livre);
