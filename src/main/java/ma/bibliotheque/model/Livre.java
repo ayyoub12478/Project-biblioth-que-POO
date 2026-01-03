@@ -25,12 +25,12 @@ public class Livre extends Document implements Empruntable {
 
     @Override
     public void emprunter() {
-        // à implémenter par le module Livres
+        disponible = false;
     }
 
     @Override
     public void retourner() {
-        // à implémenter par le module Livres
+        disponible = true;
     }
 
     @Override
@@ -40,6 +40,6 @@ public class Livre extends Document implements Empruntable {
 
     @Override
     public double calculerPenaliteRetard(int joursRetard) {
-        return 0;
+        return joursRetard * 1.5;
     }
 }

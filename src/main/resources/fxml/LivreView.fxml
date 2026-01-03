@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VBox spacing="10"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ma.bibliotheque.controller.LivreController">
+
+    <TableView fx:id="tableLivres">
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colTitre" text="Titre"/>
+            <TableColumn fx:id="colAuteur" text="Auteur"/>
+            <TableColumn fx:id="colDisponible" text="Disponible"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="5">
+        <TextField fx:id="txtId" promptText="ID"/>
+        <TextField fx:id="txtTitre" promptText="Titre"/>
+        <TextField fx:id="txtAuteur" promptText="Auteur"/>
+        <TextField fx:id="txtAnnee" promptText="Année"/>
+        <Button text="Ajouter" onAction="#ajouterLivre"/>
+        <Button text="Supprimer" onAction="#supprimerLivre"/>
+    </HBox>
+
+</VBox>
