@@ -1,9 +1,10 @@
 package ma.bibliotheque.exception;
 
-/**
- * Exception levée lorsqu'un membre est inactif
- */
+
 public class MembreInactifException extends Exception {
+public MembreInactifException() {
+        super("Le membre est inactif.");
+    }
 
     public MembreInactifException(String message) {
         super(message);
