@@ -1,7 +1,8 @@
 package ma.bibliotheque.model;
 
 /**
- * Classe représentant un livre de la bibliothèque
+ * Classe représentant un livre
+ * (logique métier à compléter par l'étudiant du module Livres)
  */
 public class Livre extends Document implements Empruntable {
 
@@ -24,14 +25,12 @@ public class Livre extends Document implements Empruntable {
 
     @Override
     public void emprunter() {
-        if (disponible) {
-            disponible = false;
-        }
+        // à implémenter par le module Livres
     }
 
     @Override
     public void retourner() {
-        disponible = true;
+        // à implémenter par le module Livres
     }
 
     @Override
@@ -41,6 +40,6 @@ public class Livre extends Document implements Empruntable {
 
     @Override
     public double calculerPenaliteRetard(int joursRetard) {
-        return joursRetard * 1.5;
+        return 0;
     }
 }
