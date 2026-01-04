@@ -32,6 +32,7 @@
         <TextField fx:id="txtAuteur" promptText="Auteur"/>
         <TextField fx:id="txtAnnee" promptText="Année"/>
         <Button text="Ajouter" onAction="#ajouterLivre"/>
+        <Button text="Modifier" onAction="#modifierLivre"/>
         <Button text="Supprimer" onAction="#supprimerLivre"/>
     </HBox>
 

@@ -17,8 +17,11 @@ public class LivreDAOImpl implements LivreDAO {
 
     @Override
     public Livre findById(String id) {
+        if (id == null) {
+            return null;
+        }
         for (Livre l : livres) {
-            if (l.getId().equals(id)) {
+            if (l.getId() != null && l.getId().equals(id)) {
                 return l;
             }
         }
@@ -32,8 +35,11 @@ public class LivreDAOImpl implements LivreDAO {
 
     @Override
     public void update(Livre livre) {
+        if (livre == null || livre.getId() == null) {
+            return;
+        }
         for (int i = 0; i < livres.size(); i++) {
-            if (livres.get(i).getId().equals(livre.getId())) {
+            if (livres.get(i).getId() != null && livres.get(i).getId().equals(livre.getId())) {
                 livres.set(i, livre);
                 return;
             }
@@ -42,14 +48,21 @@ public class LivreDAOImpl implements LivreDAO {
 
     @Override
     public void delete(String id) {
-        livres.removeIf(l -> l.getId().equals(id));
+        if (id == null) {
+            return;
+        }
+        livres.removeIf(l -> l.getId() != null && l.getId().equals(id));
     }
     
     @Override
     public List<Livre> findByAuteur(String auteur) {
         List<Livre> result = new ArrayList<>();
+        if (auteur == null || auteur.trim().isEmpty()) {
+            return result;
+        }
+        String searchTerm = auteur.trim().toLowerCase();
         for (Livre l : livres) {
-            if (l.getAuteur().equalsIgnoreCase(auteur)) {
+            if (l.getAuteur() != null && l.getAuteur().toLowerCase().contains(searchTerm)) {
                 result.add(l);
             }
         }
@@ -58,8 +71,12 @@ public class LivreDAOImpl implements LivreDAO {
     @Override
     public List<Livre> findByTitre(String titre) {
         List<Livre> result = new ArrayList<>();
+        if (titre == null || titre.trim().isEmpty()) {
+            return result;
+        }
+        String searchTerm = titre.trim().toLowerCase();
         for (Livre l : livres) {
-            if (l.getTitre().equalsIgnoreCase(titre)) {
+            if (l.getTitre() != null && l.getTitre().toLowerCase().contains(searchTerm)) {
                 result.add(l);
             }
         }

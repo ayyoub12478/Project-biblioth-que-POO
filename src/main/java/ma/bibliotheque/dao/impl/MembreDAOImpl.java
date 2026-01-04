@@ -12,93 +12,104 @@ import ma.bibliotheque.util.DatabaseConnection;
 
 public class MembreDAOImpl implements MembreDAO {
 
-    private final Connection connection;
+    private Connection connection;
 
     public MembreDAOImpl() {
-        this.connection = DatabaseConnection.getInstance().getConnection();
+    }
+    
+    private Connection getConnection() {
+        if (connection == null) {
+            connection = DatabaseConnection.getInstance().getConnection();
+        }
+        return connection;
     }
 
     @Override
-    public void save(Membre membre) {
-        String sql = "INSERT INTO membres (id, nom, prenom, email, actif) VALUES (?, ?, ?, ?, ?)";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+    public void save(Membre membre) throws SQLException {
+        Connection conn = getConnection();
+        if (conn == null) throw new SQLException();
+        
+        if (membre.getId() == 0) {
+            try (PreparedStatement stmt = conn.prepareStatement("SELECT MAX(id) FROM membres");
+                 ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    membre.setId(rs.getInt(1) + 1);
+                } else {
+                    membre.setId(1);
+                }
+            }
+        }
+        
+        try (PreparedStatement stmt = conn.prepareStatement("INSERT INTO membres (id, nom, prenom, email, actif) VALUES (?, ?, ?, ?, ?)")) {
             stmt.setInt(1, membre.getId());
             stmt.setString(2, membre.getNom());
             stmt.setString(3, membre.getPrenom());
             stmt.setString(4, membre.getEmail());
             stmt.setBoolean(5, membre.isActif());
             stmt.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
     }
 
     @Override
     public Membre findById(int id) {
-        String sql = "SELECT * FROM membres WHERE id = ?";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+        Connection conn = getConnection();
+        if (conn == null) return null;
+        try (PreparedStatement stmt = conn.prepareStatement("SELECT * FROM membres WHERE id = ?")) {
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return mapRow(rs);
-                }
+                if (rs.next()) return buildMembre(rs);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
         }
         return null;
     }
 
     @Override
     public Membre findByEmail(String email) {
-        String sql = "SELECT * FROM membres WHERE LOWER(email) = LOWER(?)";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+        Connection conn = getConnection();
+        if (conn == null) return null;
+        try (PreparedStatement stmt = conn.prepareStatement("SELECT * FROM membres WHERE LOWER(email) = LOWER(?)")) {
             stmt.setString(1, email);
             try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return mapRow(rs);
-                }
+                if (rs.next()) return buildMembre(rs);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
         }
         return null;
     }
 
     @Override
     public List<Membre> findAll() {
-        String sql = "SELECT * FROM membres";
         List<Membre> result = new ArrayList<>();
-        try (PreparedStatement stmt = connection.prepareStatement(sql);
+        Connection conn = getConnection();
+        if (conn == null) return result;
+        try (PreparedStatement stmt = conn.prepareStatement("SELECT * FROM membres");
              ResultSet rs = stmt.executeQuery()) {
-            while (rs.next()) {
-                result.add(mapRow(rs));
-            }
+            while (rs.next()) result.add(buildMembre(rs));
         } catch (SQLException e) {
-            e.printStackTrace();
         }
         return result;
     }
 
     @Override
     public List<Membre> findActifs() {
-        String sql = "SELECT * FROM membres WHERE actif = true";
         List<Membre> result = new ArrayList<>();
-        try (PreparedStatement stmt = connection.prepareStatement(sql);
+        Connection conn = getConnection();
+        if (conn == null) return result;
+        try (PreparedStatement stmt = conn.prepareStatement("SELECT * FROM membres WHERE actif = true");
              ResultSet rs = stmt.executeQuery()) {
-            while (rs.next()) {
-                result.add(mapRow(rs));
-            }
+            while (rs.next()) result.add(buildMembre(rs));
         } catch (SQLException e) {
-            e.printStackTrace();
         }
         return result;
     }
 
     @Override
     public void update(Membre membre) {
-        String sql = "UPDATE membres SET nom = ?, prenom = ?, email = ?, actif = ? WHERE id = ?";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+        Connection conn = getConnection();
+        if (conn == null) return;
+        
+        try (PreparedStatement stmt = conn.prepareStatement("UPDATE membres SET nom = ?, prenom = ?, email = ?, actif = ? WHERE id = ?")) {
             stmt.setString(1, membre.getNom());
             stmt.setString(2, membre.getPrenom());
             stmt.setString(3, membre.getEmail());
@@ -106,31 +117,24 @@ public class MembreDAOImpl implements MembreDAO {
             stmt.setInt(5, membre.getId());
             stmt.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
         }
     }
 
     @Override
     public void delete(int id) {
-        String sql = "DELETE FROM membres WHERE id = ?";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+        Connection conn = getConnection();
+        if (conn == null) return;
+        try (PreparedStatement stmt = conn.prepareStatement("DELETE FROM membres WHERE id = ?")) {
             stmt.setInt(1, id);
             stmt.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
         }
     }
 
-    private Membre mapRow(ResultSet rs) throws SQLException {
-        Membre membre = new Membre(
-                rs.getInt("id"),
-                rs.getString("nom"),
-                rs.getString("prenom"),
-                rs.getString("email")
-        );
-        if (!rs.getBoolean("actif")) {
-            membre.desactiver();
-        }
-        return membre;
+    private Membre buildMembre(ResultSet rs) throws SQLException {
+        Membre m = new Membre(rs.getInt("id"), rs.getString("nom"), rs.getString("prenom"), rs.getString("email"));
+        if (!rs.getBoolean("actif")) m.desactiver();
+        return m;
     }
+
 }

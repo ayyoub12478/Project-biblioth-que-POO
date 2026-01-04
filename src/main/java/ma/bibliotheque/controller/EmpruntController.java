@@ -4,7 +4,6 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -26,7 +25,6 @@ public class EmpruntController {
     @FXML private TextField isbnField;
     @FXML private TextField membreIdField;
     @FXML private TextField empruntIdField;
-    @FXML private Label messageLabel;
     @FXML private TableView<Emprunt> empruntsTable;
     @FXML private TableColumn<Emprunt, String> idColumn;
     @FXML private TableColumn<Emprunt, String> livreColumn;
@@ -52,86 +50,57 @@ public class EmpruntController {
         dateEmpruntColumn.setCellValueFactory(data -> new SimpleStringProperty(formatDate(data.getValue().getDateEmprunt())));
         dateRetourPrevueColumn.setCellValueFactory(data -> new SimpleStringProperty(formatDate(data.getValue().getDateRetourPrevue())));
         dateRetourEffectiveColumn.setCellValueFactory(data -> new SimpleStringProperty(formatDate(data.getValue().getDateRetourEffective())));
-        empruntsTable.setPlaceholder(new Label("Aucun emprunt a afficher."));
         refreshEmprunts();
     }
 
     @FXML
-    void handleEmprunter() {
+    private void handleEmprunter() {
         String isbn = isbnField.getText() == null ? "" : isbnField.getText().trim();
         String membreIdText = membreIdField.getText() == null ? "" : membreIdField.getText().trim();
 
-        try {
             if (isbn.isEmpty() || membreIdText.isEmpty()) {
-                showError("Livre ou membre manquant.");
                 return;
             }
 
+        try {
             int membreId = Integer.parseInt(membreIdText);
             Livre livre = livreDAO.findById(isbn);
             if (livre == null) {
-                showError("Livre introuvable.");
                 return;
             }
 
             Membre membre = membreDAO.findById(membreId);
             if (membre == null) {
-                showError("Membre introuvable.");
                 return;
             }
+            
             empruntService.emprunterLivre(livre, membre);
-            showSuccess("Emprunt enregistre.");
             refreshEmprunts();
         } catch (NumberFormatException e) {
-            showError("Id membre invalide.");
         } catch (Exception e) {
-            showError(e.getMessage() == null ? "Erreur lors de l'emprunt." : e.getMessage());
         }
     }
 
     @FXML
-    void handleRetourner() {
+    private void handleRetourner() {
         String empruntIdText = empruntIdField.getText() == null ? "" : empruntIdField.getText().trim();
 
-        try {
             if (empruntIdText.isEmpty()) {
-                showError("Id emprunt manquant.");
                 return;
             }
 
+        try {
             int empruntId = Integer.parseInt(empruntIdText);
             Emprunt emprunt = empruntDAO.findById(empruntId);
             if (emprunt == null) {
-                showError("Emprunt introuvable.");
                 return;
             }
 
-            double penalite = empruntService.retournerLivre(emprunt);
-            if (penalite > 0) {
-                showSuccess("Retour enregistre. Penalite: " + penalite + " DH");
-            } else {
-                showSuccess("Retour enregistre. Aucune penalite.");
-            }
+            empruntService.retournerLivre(emprunt);
             refreshEmprunts();
         } catch (NumberFormatException e) {
-            showError("Id emprunt invalide.");
         } catch (Exception e) {
-            showError(e.getMessage() == null ? "Erreur lors du retour." : e.getMessage());
         }
-    }
-
-    private void showSuccess(String message) {
-        if (messageLabel != null) {
-            messageLabel.setText(message);
-        }
-        System.out.println(message);
-    }
-
-    private void showError(String message) {
-        if (messageLabel != null) {
-            messageLabel.setText(message);
-        }
-        System.err.println(message);
     }
 
     private void refreshEmprunts() {

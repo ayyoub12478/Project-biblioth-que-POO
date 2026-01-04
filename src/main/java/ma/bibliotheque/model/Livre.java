@@ -1,9 +1,5 @@
 package ma.bibliotheque.model;
 
-/**
- * Classe représentant un livre
- * (logique métier à compléter par l'étudiant du module Livres)
- */
 public class Livre extends Document implements Empruntable {
 
     private String auteur;

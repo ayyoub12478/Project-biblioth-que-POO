@@ -4,9 +4,12 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="16" padding="20 20 20 20" xmlns="http://javafx.com/javafx"
+<VBox spacing="16" xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="ma.bibliotheque.controller.EmpruntController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
 
     <Label text="Module Emprunts (Étudiant C)" style="-fx-font-size: 16; -fx-font-weight: bold;" />
 

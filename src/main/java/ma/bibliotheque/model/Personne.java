@@ -1,8 +1,5 @@
 package ma.bibliotheque.model;
 
-/**
- * Classe abstraite représentant une personne
- */
 public abstract class Personne {
 
     protected String nom;

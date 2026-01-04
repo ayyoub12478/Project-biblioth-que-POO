@@ -6,9 +6,10 @@ import ma.bibliotheque.dao.impl.LivreDAOImpl;
 import ma.bibliotheque.dao.impl.MembreDAOImpl;
 import ma.bibliotheque.model.Livre;
 import ma.bibliotheque.model.Membre;
-import ma.bibliotheque.model.Emprunt;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class BibliothequeService {
     private final LivreDAO livreDAO = new LivreDAOImpl();
@@ -28,8 +29,23 @@ public class BibliothequeService {
 
     public List<Livre> rechercherLivre(String mot) {
         List<Livre> result = new ArrayList<>();
-        result.addAll(livreDAO.findByTitre(mot));
-        result.addAll(livreDAO.findByAuteur(mot));
+        List<Livre> byTitre = livreDAO.findByTitre(mot);
+        List<Livre> byAuteur = livreDAO.findByAuteur(mot);
+        
+        Set<String> addedIds = new java.util.HashSet<>();
+        for (Livre livre : byTitre) {
+            if (livre != null && livre.getId() != null && !addedIds.contains(livre.getId())) {
+                result.add(livre);
+                addedIds.add(livre.getId());
+            }
+        }
+        for (Livre livre : byAuteur) {
+            if (livre != null && livre.getId() != null && !addedIds.contains(livre.getId())) {
+                result.add(livre);
+                addedIds.add(livre.getId());
+            }
+        }
+        
         return result;
     }
 
@@ -43,9 +59,13 @@ public class BibliothequeService {
 
     public void ajouterMembre(Membre membre) throws Exception {
         if (membre.isValid()) {
-            membreDAO.save(membre);
+            try {
+                membreDAO.save(membre);
+            } catch (java.sql.SQLException e) {
+                throw new Exception("Erreur de base de données: " + e.getMessage());
+            }
         } else {
-            throw new Exception("Données du membre invalides");
+            throw new Exception("Données du membre invalides. Veuillez remplir tous les champs correctement.");
         }
     }
 
@@ -67,9 +87,5 @@ public class BibliothequeService {
 
     public List<Membre> rechercherMembres() {
         return membreDAO.findAll();
-    }
-
-    public List<Emprunt> getHistoriqueEmprunts(Membre membre) {
-        return new ArrayList<>();
     }
 }

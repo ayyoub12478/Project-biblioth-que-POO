@@ -1,8 +1,5 @@
 package ma.bibliotheque.model;
 
-/**
- * Classe abstraite représentant un document de la bibliothèque
- */
 public abstract class Document {
 
     protected String id;
@@ -30,8 +27,5 @@ public abstract class Document {
         this.disponible = disponible;
     }
 
-    /**
-     * Méthode abstraite à implémenter par les sous-classes
-     */
     public abstract double calculerPenaliteRetard(int joursRetard);
 }

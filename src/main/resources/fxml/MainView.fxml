@@ -20,12 +20,7 @@
 
             <Tab text="Livres">
                 <content>
-                    <BorderPane>
-                        <center>
-                            <Label text="Module Livres (Étudiant A)"
-                                   style="-fx-font-size: 16px;" />
-                        </center>
-                    </BorderPane>
+                    <fx:include source="LivreView.fxml"/>
                 </content>
             </Tab>
 
