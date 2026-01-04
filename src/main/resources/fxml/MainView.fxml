@@ -30,17 +30,13 @@
             </Tab>
 
             <Tab text="Emprunts">
-                <content>
-                    <BorderPane>
-                        <center>
-                            <Label text="Module Emprunts (Étudiant C)"
-                                   style="-fx-font-size: 16px;" />
-                        </center>
-                    </BorderPane>
-                </content>
-            </Tab>
+    <content>
+        <fx:include source="EmpruntView.fxml"/>
+    </content>
+</Tab>
 
         </TabPane>
     </center>
 
 </BorderPane>
+
