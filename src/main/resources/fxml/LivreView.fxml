@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+
+<VBox spacing="10" style="-fx-padding: 10;"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ma.bibliotheque.controller.LivreController">
+
+    <TableView fx:id="tableLivres">
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colTitre" text="Titre"/>
+            <TableColumn fx:id="colAuteur" text="Auteur"/>
+            <TableColumn fx:id="colDisponible" text="Disponible"/>
+        </columns>
+    </TableView>
+    
+    <HBox spacing="5">
+        <TextField fx:id="txtRecherche" promptText="Recherche (titre ou auteur)"/>
+        <Button text="Rechercher" onAction="#rechercherLivre"/>
+    </HBox>
+
+
+    <HBox spacing="5">
+        <TextField fx:id="txtId" promptText="ID"/>
+        <TextField fx:id="txtTitre" promptText="Titre"/>
+        <TextField fx:id="txtAuteur" promptText="Auteur"/>
+        <TextField fx:id="txtAnnee" promptText="Année"/>
+        <Button text="Ajouter" onAction="#ajouterLivre"/>
+        <Button text="Modifier" onAction="#modifierLivre"/>
+        <Button text="Supprimer" onAction="#supprimerLivre"/>
+    </HBox>
+
+
+</VBox>

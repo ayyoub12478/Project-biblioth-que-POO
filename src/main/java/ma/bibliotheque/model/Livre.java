@@ -1,0 +1,41 @@
+package ma.bibliotheque.model;
+
+public class Livre extends Document implements Empruntable {
+
+    private String auteur;
+    private int anneePublication;
+
+    public Livre(String id, String titre, String auteur, int anneePublication) {
+        super(id, titre);
+        this.auteur = auteur;
+        this.anneePublication = anneePublication;
+    }
+
+    public String getAuteur() {
+        return auteur;
+    }
+
+    public int getAnneePublication() {
+        return anneePublication;
+    }
+
+    @Override
+    public void emprunter() {
+        disponible = false;
+    }
+
+    @Override
+    public void retourner() {
+        disponible = true;
+    }
+
+    @Override
+    public boolean peutEtreEmprunte() {
+        return disponible;
+    }
+
+    @Override
+    public double calculerPenaliteRetard(int joursRetard) {
+        return joursRetard * 1.5;
+    }
+}

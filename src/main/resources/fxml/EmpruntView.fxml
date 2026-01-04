@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ma.bibliotheque.controller.EmpruntController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <Label text="Module Emprunts (Étudiant C)" style="-fx-font-size: 16; -fx-font-weight: bold;" />
+
+   
+    <Label fx:id="messageLabel" text="" wrapText="true" />
+
+    <Separator />
+
+    <Label text="Historique des emprunts" style="-fx-font-weight: bold;" />
+    <TableView fx:id="empruntsTable" prefHeight="220">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60" />
+            <TableColumn fx:id="livreColumn" text="Livre" prefWidth="120" />
+            <TableColumn fx:id="membreColumn" text="Membre" prefWidth="120" />
+            <TableColumn fx:id="dateEmpruntColumn" text="Emprunt" prefWidth="110" />
+            <TableColumn fx:id="dateRetourPrevueColumn" text="Retour prevu" prefWidth="120" />
+            <TableColumn fx:id="dateRetourEffectiveColumn" text="Retour effectif" prefWidth="120" />
+        </columns>
+    </TableView>
+
+    <Separator />
+
+    
+    <TitledPane text="Emprunter un livre" expanded="true">
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12" />
+            </padding>
+            <Label text="ISBN Livre :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="isbnField" promptText="ex: 978-123456" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="ID Membre :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="membreIdField" promptText="ex: 1" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Button text="Emprunter" onAction="#handleEmprunter"
+                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+   
+    <TitledPane text="Retourner un livre" expanded="false">
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12" />
+            </padding>
+            <Label text="ID Emprunt :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="empruntIdField" promptText="ex: 10" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Button text="Retourner" onAction="#handleRetourner"
+                    GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </TitledPane>
+
+</VBox>
