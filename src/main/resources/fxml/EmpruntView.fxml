@@ -15,6 +15,20 @@
 
     <Separator />
 
+    <Label text="Historique des emprunts" style="-fx-font-weight: bold;" />
+    <TableView fx:id="empruntsTable" prefHeight="220">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="60" />
+            <TableColumn fx:id="livreColumn" text="Livre" prefWidth="120" />
+            <TableColumn fx:id="membreColumn" text="Membre" prefWidth="120" />
+            <TableColumn fx:id="dateEmpruntColumn" text="Emprunt" prefWidth="110" />
+            <TableColumn fx:id="dateRetourPrevueColumn" text="Retour prevu" prefWidth="120" />
+            <TableColumn fx:id="dateRetourEffectiveColumn" text="Retour effectif" prefWidth="120" />
+        </columns>
+    </TableView>
+
+    <Separator />
+
     
     <TitledPane text="Emprunter un livre" expanded="true">
         <GridPane hgap="10" vgap="10" padding="12">
