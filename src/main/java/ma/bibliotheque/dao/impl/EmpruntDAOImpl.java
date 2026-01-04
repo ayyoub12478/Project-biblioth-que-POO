@@ -45,7 +45,7 @@ public class EmpruntDAOImpl implements EmpruntDAO {
             stmt.setString(4, emprunt.getLivre().getId());
             stmt.setInt(5, emprunt.getMembre().getId());
             stmt.executeUpdate();
-            
+
             try (ResultSet keys = stmt.getGeneratedKeys()) {
                 if (keys.next()) emprunt.setId(keys.getInt(1));
             }

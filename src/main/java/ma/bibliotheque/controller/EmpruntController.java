@@ -58,9 +58,9 @@ public class EmpruntController {
         String isbn = isbnField.getText() == null ? "" : isbnField.getText().trim();
         String membreIdText = membreIdField.getText() == null ? "" : membreIdField.getText().trim();
 
-        if (isbn.isEmpty() || membreIdText.isEmpty()) {
-            return;
-        }
+            if (isbn.isEmpty() || membreIdText.isEmpty()) {
+                return;
+            }
 
         try {
             int membreId = Integer.parseInt(membreIdText);
@@ -85,9 +85,9 @@ public class EmpruntController {
     private void handleRetourner() {
         String empruntIdText = empruntIdField.getText() == null ? "" : empruntIdField.getText().trim();
 
-        if (empruntIdText.isEmpty()) {
-            return;
-        }
+            if (empruntIdText.isEmpty()) {
+                return;
+            }
 
         try {
             int empruntId = Integer.parseInt(empruntIdText);
