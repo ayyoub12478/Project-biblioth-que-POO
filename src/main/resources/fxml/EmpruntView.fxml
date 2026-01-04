@@ -31,7 +31,10 @@
 
     
     <TitledPane text="Emprunter un livre" expanded="true">
-        <GridPane hgap="10" vgap="10" padding="12">
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12" />
+            </padding>
             <Label text="ISBN Livre :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
             <TextField fx:id="isbnField" promptText="ex: 978-123456" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
@@ -45,7 +48,10 @@
 
    
     <TitledPane text="Retourner un livre" expanded="false">
-        <GridPane hgap="10" vgap="10" padding="12">
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12" />
+            </padding>
             <Label text="ID Emprunt :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
             <TextField fx:id="empruntIdField" promptText="ex: 10" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
